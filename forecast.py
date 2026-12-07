@@ -39,8 +39,8 @@ def feature_vector(values, dates, origin, step):
         values[origin + step - 14],
         values[origin - 6 : origin + 1].mean(),
         values[origin - 27 : origin + 1].mean(),
-        np.sin(2 * np.pi * day.dayofweek / 7),
-        np.cos(2 * np.pi * day.dayofweek / 7),
+        np.sin(2 * np.pi * day.day_of_week / 7),
+        np.cos(2 * np.pi * day.day_of_week / 7),
     ]
 
 
@@ -103,7 +103,7 @@ def summarize(predictions):
 
 def demo_series():
     dates = pd.date_range("2024-01-01", periods=364)
-    weekend = (dates.dayofweek >= 5).astype(int)
+    weekend = (dates.day_of_week >= 5).astype(int)
     rng = np.random.default_rng(42)
     revenue = 900 + 1.4 * np.arange(len(dates)) + 130 * weekend + rng.normal(0, 60, len(dates))
     return pd.Series(revenue, index=dates, name="revenue")
